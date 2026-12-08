@@ -660,6 +660,22 @@ span.hero-fade { display: inline-block; }
   margin: 0;
 }
 
+.service-price {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.service-price strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-left: 4px;
+}
+
 /* ── Process Section ── */
 .process-section {
   background-color: var(--light-bg);
