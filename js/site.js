@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sections.length) {
       let current = '';
       sections.forEach(sec => {
-        if (y >= sec.offsetTop - 80) current = sec.id;
+        if (y >= sec.offsetTop - 100) current = sec.id;
       });
       navLinks.forEach(link => {
         link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
