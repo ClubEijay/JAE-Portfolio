@@ -320,7 +320,15 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="service-hover">
         <p class="service-title">${title}</p>
         <ul class="service-inclusions">${items.map(item => `<li><i class="bi bi-check-circle-fill"></i>${item}</li>`).join('')}</ul>
+        <a href="#contact" class="service-inquire">Inquire</a>
       </div>`);
+
+    // Pre-fill the contact form subject with the chosen service
+    card.querySelector('.service-inquire').addEventListener('click', () => {
+      const subject = document.getElementById('cf_subject');
+      if (subject) subject.value = `Inquiry: ${title}`;
+      document.activeElement.blur();
+    });
     card.tabIndex = 0; // lets keyboard focus and phone taps reveal the list
   });
 });

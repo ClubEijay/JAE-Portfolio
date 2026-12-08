@@ -708,6 +708,33 @@ span.hero-fade { display: inline-block; }
   visibility: visible;
 }
 
+.service-inquire {
+  align-self: flex-start;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  transition: color 0.2s ease;
+}
+
+.service-inquire:hover { color: var(--accent-dim); }
+.service-card:focus-within .service-hover { opacity: 1; visibility: visible; }
+
+/* ── FAQ ── */
+.faq-section { background-color: var(--light-bg); }
+.faq-list { max-width: 760px; margin: 32px auto 0; }
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 12px;
+}
+
+.faq-item summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+.faq-item p { margin: 12px 0 0; font-size: 0.9rem; color: var(--muted); }
+
 /* ── Process Section ── */
 .process-section {
   background-color: var(--light-bg);
