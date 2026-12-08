@@ -676,34 +676,37 @@ span.hero-fade { display: inline-block; }
   margin-left: 4px;
 }
 
-/* ── Service inclusions ── */
-.service-card[role="button"] { cursor: pointer; }
-
-.service-more {
-  display: inline-block;
-  margin-top: 12px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--primary);
-  transition: color 0.2s ease;
-}
-
-.service-more:hover { color: var(--accent-dim); }
-
-.service-modal .modal-content { border-radius: var(--radius); }
-.service-modal .modal-header,
-.service-modal .modal-body { padding: 22px 28px; }
-
+/* ── Service inclusions (shown on hover, tap or keyboard focus) ── */
 .service-inclusions {
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
-.service-inclusions li { display: flex; gap: 10px; margin-bottom: 10px; }
+.service-inclusions li { display: flex; gap: 10px; margin-bottom: 6px; }
 .service-inclusions i { color: var(--accent-dim); }
+
+.service-hover {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  position: absolute;
+  inset: 0;
+  padding: 22px 26px;
+  overflow-y: auto;
+  background: var(--white);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.service-card:hover .service-hover,
+.service-card:focus .service-hover {
+  opacity: 1;
+  visibility: visible;
+}
 
 /* ── Process Section ── */
 .process-section {

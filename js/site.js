@@ -297,10 +297,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-// ── Service inclusions: click a service card to see what's included ──
+// ── Service inclusions: hover (or tap) a service card to see what's included ──
 document.addEventListener('DOMContentLoaded', () => {
   const cards = document.querySelectorAll('.service-card');
-  if (!cards.length || !window.bootstrap) return;
+  if (!cards.length) return;
 
   const inclusions = {
     'Web Design': ['Up to 5 page designs in Figma', 'Desktop, tablet and mobile layouts', 'Color and typography guide', '2 rounds of revisions'],
@@ -311,45 +311,16 @@ document.addEventListener('DOMContentLoaded', () => {
     'Hosting & Care': ['Hosting setup and SSL', 'Domain configuration', 'Monthly updates and backups', 'Minor content edits']
   };
 
-  document.body.insertAdjacentHTML('beforeend', `
-    <div class="modal fade service-modal" id="serviceModal" tabindex="-1" aria-labelledby="serviceModalTitle" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h3 class="service-title m-0" id="serviceModalTitle"></h3>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <ul class="service-inclusions"></ul>
-            <p class="service-price"></p>
-          </div>
-        </div>
-      </div>
-    </div>`);
-
-  const el = document.getElementById('serviceModal');
-  const modal = new bootstrap.Modal(el);
-
   cards.forEach(card => {
     const title = card.querySelector('.service-title').textContent.trim();
     const items = inclusions[title];
     if (!items) return;
 
-    card.insertAdjacentHTML('beforeend', '<span class="service-more">View inclusions</span>');
-    card.setAttribute('role', 'button');
-    card.tabIndex = 0;
-
-    const open = () => {
-      el.querySelector('#serviceModalTitle').textContent = title;
-      el.querySelector('.service-inclusions').innerHTML =
-        items.map(item => `<li><i class="bi bi-check-circle-fill"></i>${item}</li>`).join('');
-      el.querySelector('.modal-body .service-price').innerHTML = card.querySelector('.service-price').innerHTML;
-      modal.show();
-    };
-
-    card.addEventListener('click', open);
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    });
+    card.insertAdjacentHTML('beforeend', `
+      <div class="service-hover">
+        <p class="service-title">${title}</p>
+        <ul class="service-inclusions">${items.map(item => `<li><i class="bi bi-check-circle-fill"></i>${item}</li>`).join('')}</ul>
+      </div>`);
+    card.tabIndex = 0; // lets keyboard focus and phone taps reveal the list
   });
 });
