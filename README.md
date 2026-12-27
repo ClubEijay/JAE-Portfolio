@@ -181,7 +181,7 @@ No frameworks, bundlers, or back-end required. Zero dependencies to install.
 <br/>
 
 ### Jashmine Verdida
-**Founder & Co-Developer**
+**Chief Executive Officer**
 
 - 📧 [JashmineVerdida08@gmail.com](mailto:JashmineVerdida08@gmail.com)
 - 📱 0956 950 5102
@@ -190,7 +190,7 @@ No frameworks, bundlers, or back-end required. Zero dependencies to install.
 <br/>
 
 ### Eijay Pepito
-**Creative Director & Co-Developer**
+**Chief Technology Officer**
 
 - 📧 [eijay.pepito8@gmail.com](mailto:eijay.pepito8@gmail.com)
 - 📱 0993 266 2346
