@@ -305,6 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const inclusions = {
     'Web Design': ['Up to 5 page designs in Figma', 'Desktop, tablet and mobile layouts', 'Color and typography guide', '2 rounds of revisions'],
     'Web Development': ['Up to 5 responsive pages', 'Contact form', 'Basic on-page SEO', 'Deployment to hosting', '30 days of bug fixes'],
+    'App Development': ['Android, iOS or desktop app', 'Up to 5 core screens', 'User login and database', 'Testing and release build', '30 days of bug fixes'],
     'E-Commerce': ['Product catalog (up to 30 products)', 'Shopping cart and checkout', 'Payment gateway integration', 'Order management dashboard', '30 days of bug fixes'],
     'AI Integration': ['One chatbot or OCR workflow', 'Setup using your documents or data', 'Integration with your website or app', 'Testing and handover guide'],
     'SEO & Performance': ['Site speed audit', 'On-page SEO fixes', 'Image and asset optimization', 'Before-and-after report'],
