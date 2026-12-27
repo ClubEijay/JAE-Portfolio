@@ -5,6 +5,19 @@
    pages only "activate" the features present in their markup.
    ============================================================ */
 
+// Homepage sections that have their own clean address (/projects, not /#projects).
+// Keep in sync with the rewrites in vercel.json.
+const SECTION_PATHS = ['about', 'services', 'skills', 'projects', 'process', 'achievements', 'contact'];
+
+// Which homepage section a link points to ("#projects", "index.html#projects"
+// or "/projects"), or null if it goes somewhere else.
+function sectionOf(link) {
+  const href = link.getAttribute('href') || '';
+  if (href === '/') return 'home';
+  const name = (href.match(/^(?:index\.html)?#([\w-]+)$/) || href.match(/^\/([\w-]+)$/) || [])[1];
+  return name === 'home' || SECTION_PATHS.includes(name) ? name : null;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 
   const fine     = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -48,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (y >= sec.offsetTop - 100) current = sec.id;
       });
       navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+        link.classList.toggle('active', sectionOf(link) === current);
       });
     }
 
@@ -332,4 +345,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     card.tabIndex = 0; // lets keyboard focus and phone taps reveal the list
   });
+});
+
+// ── Clean section URLs: /projects instead of /#projects ──
+// The markup keeps plain # links so the pages still work when opened straight
+// from the folder or a local server, where the vercel.json rewrites don't exist.
+document.addEventListener('DOMContentLoaded', () => {
+  // Detail pages: back-to-top without leaving a bare "#" in the address
+  document.querySelectorAll('a[href="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0 });
+    });
+  });
+
+  const isLocal = !location.protocol.startsWith('http') ||
+    ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  if (isLocal) return;
+
+  const pathFor = (name) => name === 'home' ? '/' : `/${name}`;
+
+  document.querySelectorAll('a[href*="#"]').forEach(link => {
+    const name = sectionOf(link);
+    if (name) link.setAttribute('href', pathFor(name));
+  });
+
+  if (!document.getElementById('home')) return; // the rest is homepage only
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href]');
+    const target = link && document.getElementById(sectionOf(link));
+    if (!target) return;
+    e.preventDefault();
+    const path = link.getAttribute('href');
+    if (location.pathname !== path) history.pushState(null, '', path);
+    target.scrollIntoView();
+  });
+
+  // Arriving on /projects, or on an old /#projects link
+  const wanted = location.hash.slice(1) || location.pathname.slice(1);
+  const section = (wanted === 'home' || SECTION_PATHS.includes(wanted)) && document.getElementById(wanted);
+  if (!section) return;
+  if (location.hash) history.replaceState(null, '', pathFor(wanted));
+
+  // On reload and back/forward the browser restores the scroll position itself
+  const [nav] = performance.getEntriesByType('navigation');
+  if (nav && nav.type !== 'navigate') return;
+
+  // Jump now, and again once images have settled unless the visitor has moved
+  let moved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type =>
+    window.addEventListener(type, () => { moved = true; }, { once: true, passive: true }));
+  const jump = () => { if (!moved) section.scrollIntoView({ behavior: 'instant' }); };
+  jump();
+  window.addEventListener('load', jump);
 });

@@ -47,7 +47,7 @@ The portfolio showcases our team, skillsets, and the projects we have delivered 
 |---|---|---|
 | **Project FIRA** | Web & Mobile / AI | A fire incident reporting app with CNN-based image validation and a real-time Google Maps dashboard for citizens and response units. |
 | **Hotel Asia** | Hospitality | A modern, mobile-responsive hotel website that showcases rooms, facilities, and dining while driving direct guest inquiries and bookings. |
-| **EXPoints** | PHP Platform / Community | A gamified PHP platform for video game reviews where users earn XP points, post ratings, and admins moderate content via role-based access. |
+| **EXPoints** | Next.js Platform / Community | A gamified Next.js platform for video game reviews where users earn XP points, post ratings, and admins moderate content via role-based access. |
 
 ---
 
